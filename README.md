@@ -235,7 +235,7 @@ Reports are written to `backend/app/evaluation/evaluation_results.json` and `bac
 - **Frontend (Vercel / Netlify)**: Deploy `frontend/`, build command `npm run build`, output directory `dist`, env var `VITE_API_BASE_URL=https://<your-backend-url>`.
 - **Docker Compose (local)**: `docker compose up --build`.
 
-**Public Deployment URL**: _Add your live deployed URL here after deployment._
+**Public Deployment URL**: https://fintech-chatbot-production.up.railway.app
 
 ## 14. 5-Minute Explanation Video Plan
 1. **0:00–0:30**: Problem framing & why FinBase needs grounded RAG.

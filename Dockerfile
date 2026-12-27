@@ -22,7 +22,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     AUTO_INGEST_ON_STARTUP=true
 
 COPY backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt && \
+    python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
 
 COPY backend/app ./app
 COPY backend/ingest.py ./ingest.py

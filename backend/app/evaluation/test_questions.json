@@ -1,0 +1,252 @@
+[
+  {
+    "id": "Q01",
+    "type": "direct_factual",
+    "question": "What is the minimum deposit required to open a FinBase Fixed Deposit?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_section_hint": "Fixed Deposit",
+    "expected_keywords": ["1,000"],
+    "expected_answer_notes": "Verify minimum FD deposit amount against sample_1.pdf (guide references ₹1,000).",
+    "unanswerable": false
+  },
+  {
+    "id": "Q02",
+    "type": "numerical",
+    "question": "What is the interest rate for a 1-year to less than 2-year FD for regular customers?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_section_hint": "Interest Rate",
+    "expected_keywords": ["7.50%", "7.5%"],
+    "expected_answer_notes": "Verify exact regular FD rate slab in sample_1.pdf.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q03",
+    "type": "comparison",
+    "question": "What is the difference between regular and senior citizen FD interest rates for a 1-year tenure?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_section_hint": "Senior Citizen",
+    "expected_keywords": ["senior citizen", "8.00%"],
+    "expected_answer_notes": "Compare regular customer vs senior citizen rate (guide cites 7.50% vs 8.00% p.a.).",
+    "unanswerable": false
+  },
+  {
+    "id": "Q04",
+    "type": "conditional",
+    "question": "Is there a penalty for premature withdrawal of a Fixed Deposit?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_section_hint": "Premature",
+    "expected_keywords": ["premature", "penalty"],
+    "expected_answer_notes": "Check exact penalty percentage and exceptions in sample_1.pdf.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q05",
+    "type": "direct_factual",
+    "question": "What is the standard daily UPI transaction limit on FinBase?",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_section_hint": "UPI Limit",
+    "expected_keywords": ["1,00,000"],
+    "expected_answer_notes": "Guide references ₹1,00,000 standard daily UPI limit.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q06",
+    "type": "conditional",
+    "question": "What are the UPI limits right after resetting my UPI PIN?",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_section_hint": "PIN",
+    "expected_keywords": ["5,000", "24 hours"],
+    "expected_answer_notes": "Guide notes ₹5,000 cap during the first 24 hours after PIN reset.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q07",
+    "type": "paraphrased",
+    "question": "How long before a failed UPI payment is returned to my account?",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_section_hint": "Reversal",
+    "expected_keywords": ["t+2", "business days"],
+    "expected_answer_notes": "sample_2.pdf Section 2 specifies T+2 business days auto-reversal and ₹100/day delay compensation.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q08",
+    "type": "direct_factual",
+    "question": "What happens when a UPI payment fails after the amount is debited?",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_section_hint": "Reversal",
+    "expected_keywords": ["t+2", "100"],
+    "expected_answer_notes": "Auto-reversal within T+2 business days; ₹100/calendar day compensation for delays.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q09",
+    "type": "numerical",
+    "question": "What is the joining fee and annual fee for the FinBase Neo Credit Card?",
+    "expected_sources": ["sample_3.pdf"],
+    "expected_section_hint": "Neo",
+    "expected_keywords": ["zero", "fee"],
+    "expected_answer_notes": "Guide cites zero joining fee and zero annual fee for FinBase Neo Credit Card.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q10",
+    "type": "direct_factual",
+    "question": "What cashback benefits does the FinBase Neo Credit Card offer?",
+    "expected_sources": ["sample_3.pdf"],
+    "expected_section_hint": "Cashback",
+    "expected_keywords": ["1%", "cashback"],
+    "expected_answer_notes": "Guide cites 1% cashback on eligible retail transactions.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q11",
+    "type": "conditional",
+    "question": "What happens if I only pay the minimum amount due on my credit card bill?",
+    "expected_sources": ["sample_3.pdf"],
+    "expected_section_hint": "Minimum",
+    "expected_keywords": ["interest"],
+    "expected_answer_notes": "Check finance charges and interest-free period rules in sample_3.pdf.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q12",
+    "type": "numerical",
+    "question": "What are the late payment charges or GST on FinBase credit card fees?",
+    "expected_sources": ["sample_3.pdf"],
+    "expected_section_hint": "Fee",
+    "expected_keywords": ["gst", "late"],
+    "expected_answer_notes": "Verify slab-wise late payment charges in sample_3.pdf.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q13",
+    "type": "direct_factual",
+    "question": "Is the FinBase savings account a zero balance account?",
+    "expected_sources": ["sample_4.pdf"],
+    "expected_section_hint": "Minimum Balance",
+    "expected_keywords": ["zero", "balance"],
+    "expected_answer_notes": "sample_4.pdf Section 1: 100% zero-balance account with zero penalty.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q14",
+    "type": "numerical",
+    "question": "What is the savings account interest rate offered by FinBase?",
+    "expected_sources": ["sample_4.pdf"],
+    "expected_section_hint": "Interest Rate",
+    "expected_keywords": ["3.50%", "6.00%", "7.00%"],
+    "expected_answer_notes": "sample_4.pdf Section 2: 3.50% up to ₹1L, 6.00% ₹1L-₹10L, 7.00% above ₹10L.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q15",
+    "type": "multi_condition",
+    "question": "How many free ATM cash withdrawals do I get on a FinBase savings account?",
+    "expected_sources": ["sample_4.pdf"],
+    "expected_section_hint": "ATM",
+    "expected_keywords": ["5", "3", "21"],
+    "expected_answer_notes": "5 free at partner ATMs, 3 metro / 5 non-metro at non-partner ATMs, ₹21 + 18% GST thereafter.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q16",
+    "type": "conditional",
+    "question": "What is the foreclosure charge if I close my personal loan within 18 months?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_section_hint": "Foreclosure",
+    "expected_keywords": ["3%", "24 months", "gst"],
+    "expected_answer_notes": "sample_5.pdf Section 6.2 & 21: 3% of outstanding principal + 18% GST before 24 months.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q17",
+    "type": "numerical",
+    "question": "What is the personal loan processing fee and part-prepayment charge?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_section_hint": "Schedule of Personal Loan Fees",
+    "expected_keywords": ["1.5%", "25%"],
+    "expected_answer_notes": "Processing fee 1.5% (min ₹1,000, max ₹15,000) + 18% GST; part-prepayment 0% up to 25%/yr after 6 EMIs.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q18",
+    "type": "conditional",
+    "question": "Does the personal loan foreclosure charge differ after completing 24 months?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_section_hint": "Foreclosure",
+    "expected_keywords": ["1.5%", "24 months"],
+    "expected_answer_notes": "Drops to 1.5% of outstanding principal (+ 18% GST) after 24 months; forbidden in first 6 months.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q19",
+    "type": "direct_factual",
+    "question": "Which documents are accepted as valid proof for KYC verification?",
+    "expected_sources": ["sample_6.pdf"],
+    "expected_section_hint": "OVD",
+    "expected_keywords": ["aadhaar", "pan", "passport"],
+    "expected_answer_notes": "5 OVDs: Aadhaar, PAN, Passport, Driving License, Voter ID.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q20",
+    "type": "multi_condition",
+    "question": "What documents and requirements are needed to complete Video KYC?",
+    "expected_sources": ["sample_6.pdf"],
+    "expected_section_hint": "Video KYC",
+    "expected_keywords": ["pan", "gps"],
+    "expected_answer_notes": "Original physical PAN, blank paper + pen, camera/mic, GPS enabled; Mon-Sat 9 AM-8 PM IST.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q21",
+    "type": "direct_factual",
+    "question": "How should I report an unauthorized or fraudulent transaction on FinBase?",
+    "expected_sources": ["sample_6.pdf"],
+    "expected_section_hint": "Fraud",
+    "expected_keywords": ["1800", "3"],
+    "expected_answer_notes": "Zero liability if reported within 3 calendar days; helpline 1800-FIN-BASE (1800-346-2273) or in-app freeze.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q22",
+    "type": "cross_document",
+    "question": "How do failed UPI refund timelines compare with reporting a fraudulent transaction?",
+    "expected_sources": ["sample_2.pdf", "sample_6.pdf"],
+    "expected_section_hint": "Reversal",
+    "expected_keywords": ["t+2", "3"],
+    "expected_answer_notes": "UPI auto-reversal within T+2 business days vs 3-day window for zero-liability fraud reporting.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q23",
+    "type": "explicit_exclusion",
+    "question": "Does FinBase offer cryptocurrency trading like Bitcoin or Ethereum?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_section_hint": "Exclusions",
+    "expected_keywords": ["not"],
+    "expected_answer_notes": "sample_1.pdf Section 22 explicitly excludes cryptocurrency trading, Bitcoin/Ethereum wallets, and VDA exchanges.",
+    "unanswerable": false
+  },
+  {
+    "id": "Q24",
+    "type": "unanswerable",
+    "question": "Does FinBase provide a home loan with a 30-year tenure?",
+    "expected_sources": [],
+    "expected_section_hint": "",
+    "expected_keywords": [],
+    "expected_answer_notes": "Must abstain cleanly — home loans are not covered in the six FinBase PDFs.",
+    "unanswerable": true
+  },
+  {
+    "id": "Q25",
+    "type": "unanswerable",
+    "question": "What are FinBase's comprehensive car insurance premiums and claim limits?",
+    "expected_sources": [],
+    "expected_section_hint": "",
+    "expected_keywords": [],
+    "expected_answer_notes": "Must abstain cleanly — car insurance is outside the six FinBase PDFs.",
+    "unanswerable": true
+  }
+]

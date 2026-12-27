@@ -1,0 +1,35 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.key
+
+# Vector store runtime artifacts
+backend/vector_store/*
+!backend/vector_store/.gitkeep
+
+# Evaluation generated reports (keep test_questions.json and evaluate.py)
+backend/app/evaluation/evaluation_results.json
+backend/app/evaluation/evaluation_report.md
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

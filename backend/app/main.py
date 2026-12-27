@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.routes.chat import router as chat_router
@@ -76,15 +79,6 @@ async def global_exception_handler(_: Request, exc: Exception):
     )
 
 
-@app.get("/", summary="Service welcome message")
-def home() -> dict:
-    return {
-        "message": "FinBase Customer Support Assistant API is running",
-        "docs": "/docs",
-        "health": "/health",
-    }
-
-
 @app.get("/health", response_model=HealthResponse, summary="Health and index readiness probe")
 def health(pipeline=Depends(get_pipeline)) -> HealthResponse:
     kb_status = pipeline.get_status()
@@ -98,3 +92,43 @@ def health(pipeline=Depends(get_pipeline)) -> HealthResponse:
 
 
 app.include_router(chat_router)
+
+
+def _resolve_static_dir() -> Path | None:
+    """Locate built React assets when running in single-container deployment mode."""
+    env_dir = os.getenv("STATIC_DIR", "").strip()
+    candidates = [Path(env_dir)] if env_dir else []
+    candidates.append(Path("/app/static"))
+    for candidate in candidates:
+        if candidate.is_dir() and (candidate / "index.html").is_file():
+            return candidate
+    return None
+
+
+STATIC_FRONTEND_DIR = _resolve_static_dir()
+
+
+@app.get("/", summary="Serve React UI in single-URL mode or API welcome JSON")
+def home():
+    if STATIC_FRONTEND_DIR is not None:
+        return FileResponse(STATIC_FRONTEND_DIR / "index.html")
+    return {
+        "message": "FinBase Customer Support Assistant API is running",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
+if STATIC_FRONTEND_DIR is not None:
+    assets_dir = STATIC_FRONTEND_DIR / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa_fallback(full_path: str):
+        if full_path.startswith(("api/", "docs", "redoc", "openapi.json", "health")):
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = STATIC_FRONTEND_DIR / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(STATIC_FRONTEND_DIR / "index.html")
